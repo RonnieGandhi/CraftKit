@@ -1,0 +1,40 @@
+{
+  "name": "@craftkit/diff-doctor",
+  "version": "0.1.0",
+  "description": "Deterministic, review-oriented unified diff risk analysis",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.declarations.json && tsdown && node ../../scripts/remove-declaration-maps.mjs dist",
+    "test": "vitest run test"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bin": {
+    "craftkit-diff": "./dist/bin.js"
+  },
+  "devDependencies": {
+    "@craftkit/core": "workspace:0.1.0"
+  }
+}

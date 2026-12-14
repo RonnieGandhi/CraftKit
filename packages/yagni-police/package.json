@@ -1,0 +1,39 @@
+{
+  "name": "@craftkit/yagni-police",
+  "version": "0.1.0",
+  "description": "Deterministic, diff-based heuristics for speculative and unnecessary code",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.declarations.json && tsdown && node ../../scripts/remove-declaration-maps.mjs dist"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bin": {
+    "craftkit-yagni": "./dist/bin.js"
+  },
+  "devDependencies": {
+    "@craftkit/core": "workspace:0.1.0"
+  }
+}

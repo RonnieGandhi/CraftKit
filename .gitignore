@@ -1,0 +1,15 @@
+node_modules/
+dist/
+types/
+*.tsbuildinfo
+coverage/
+artifacts/
+packages/cli/assets/
+.craftkit/recordings/
+.craftkit/webhooks/
+.craftkit/audit.log
+.craftkit/packs/
+.craftkit/scope-baseline.json
+.env
+!.env.example
+.DS_Store

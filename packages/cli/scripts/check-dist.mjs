@@ -1,0 +1,11 @@
+import { readFile, access } from 'node:fs/promises';
+const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+const dependencies = Object.entries(manifest.dependencies ?? {});
+if (dependencies.some(([name, range]) => name.startsWith('@craftkit/') || String(range).startsWith('workspace:'))) throw new Error('Published CLI must not contain workspace dependencies.');
+if (dependencies.some(([name]) => name !== 'commander')) throw new Error('Only Commander may remain external for public TypeScript declarations.');
+await access(new URL('../types/index.d.ts', import.meta.url));
+const executable = await readFile(new URL('../dist/index.js', import.meta.url), 'utf8');
+if (!executable.startsWith('#!/usr/bin/env node')) throw new Error('CLI executable must retain its Node.js shebang.');
+if (/from\s+['"]@craftkit\//.test(executable)) throw new Error('Bundle contains an unresolved workspace import.');
+for (const path of ['../dist/assets/integrations/claude-code/.claude/skills/handoff/SKILL.md', '../dist/assets/integrations/codex/.agents/skills/handoff/SKILL.md', '../dist/assets/integrations/cursor/.cursor/rules/craftkit.mdc', '../dist/assets/integrations/opencode/.opencode/skills/handoff/SKILL.md']) await access(new URL(path, import.meta.url));
+console.log('✓ self-contained executable and agent integration assets');

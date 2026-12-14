@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "tool": "diff-doctor",
+  "summary": "One heuristic finding; absence of findings is not proof of safety.",
+  "overallRisk": "high",
+  "findings": [{
+    "id": "eval-usage", "title": "Dynamic code execution", "severity": "high",
+    "message": "The change introduces eval, which can execute untrusted input.",
+    "evidence": "eval(input)", "suggestion": "Use a constrained parser instead.",
+    "confidence": "heuristic", "location": { "file": "src/parser.ts", "line": 12 }
+  }],
+  "limitations": ["Static heuristics do not establish runtime safety."]
+}

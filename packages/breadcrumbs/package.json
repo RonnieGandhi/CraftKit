@@ -1,0 +1,31 @@
+{
+  "name": "@craftkit/breadcrumbs",
+  "version": "0.1.0",
+  "description": "Explicit, human-approved decision journals for CraftKit",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run packages/breadcrumbs/test"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

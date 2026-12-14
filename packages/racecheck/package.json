@@ -1,0 +1,32 @@
+{
+  "name": "@craftkit/racecheck",
+  "version": "0.1.0",
+  "description": "Static async check-then-act and shared-state race analysis for TypeScript and JavaScript",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run test"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:^",
+    "commander": "^14.0.0",
+    "typescript": "^5.9.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

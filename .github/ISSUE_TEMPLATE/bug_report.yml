@@ -1,0 +1,15 @@
+name: Bug report
+description: Report reproducible incorrect behavior without secrets
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduction
+    attributes: { label: Reproduction, description: Commands, minimal input, expected and actual behavior }
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes: { label: Environment, placeholder: "CraftKit 0.1.0, Node 22, macOS" }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Redacted logs, render_as: text, description: Never include tokens, cookies, private keys, or private source }

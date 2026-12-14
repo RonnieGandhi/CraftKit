@@ -1,0 +1,33 @@
+{
+  "name": "@craftkit/blast-radius",
+  "version": "0.1.0",
+  "description": "Deterministic TypeScript/JavaScript dependency and reverse-dependency graphs",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./cli": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run test"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0",
+    "typescript": "^5.9.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

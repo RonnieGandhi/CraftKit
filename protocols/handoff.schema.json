@@ -1,0 +1,253 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://craftkit.dev/protocols/handoff.schema.json",
+  "title": "CraftKit Handoff",
+  "description": "Handoff v1.0. Unknown optional fields are allowed for forward compatibility.",
+  "type": "object",
+  "required": [
+    "version",
+    "task",
+    "status",
+    "objective",
+    "completed",
+    "remaining",
+    "files",
+    "decisions",
+    "rejectedAlternatives",
+    "constraints",
+    "tests",
+    "discoveries",
+    "risks",
+    "nextSteps"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "blocked",
+        "completed"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed": {
+      "$ref": "#/$defs/claims"
+    },
+    "remaining": {
+      "$ref": "#/$defs/claims"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "decisions": {
+      "$ref": "#/$defs/claims"
+    },
+    "rejectedAlternatives": {
+      "$ref": "#/$defs/claims"
+    },
+    "constraints": {
+      "$ref": "#/$defs/claims"
+    },
+    "tests": {
+      "type": "object",
+      "required": [
+        "executed",
+        "failed"
+      ],
+      "properties": {
+        "executed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/executedTest"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failedTest"
+          }
+        }
+      }
+    },
+    "discoveries": {
+      "$ref": "#/$defs/claims"
+    },
+    "risks": {
+      "$ref": "#/$defs/claims"
+    },
+    "nextSteps": {
+      "$ref": "#/$defs/claims"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "agent-reported",
+            "recorded"
+          ]
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "recorded"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "reference"
+            ]
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "text",
+        "source"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "source"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source",
+        "summary"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "output": {
+          "type": "string"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "executedTest": {
+      "type": "object",
+      "required": [
+        "name",
+        "evidence"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "failedTest": {
+      "type": "object",
+      "required": [
+        "name",
+        "error",
+        "evidence"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    }
+  }
+}

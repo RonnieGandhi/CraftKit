@@ -1,0 +1,30 @@
+{
+  "name": "@craftkit/token-diet",
+  "version": "0.1.0",
+  "description": "Usage-grounded token and output waste analysis for JSON and JSONL agent logs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0"
+  },
+  "license": "MIT",
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

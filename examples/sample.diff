@@ -1,0 +1,12 @@
+diff --git a/src/orders/service.ts b/src/orders/service.ts
+index 1111111..2222222 100644
+--- a/src/orders/service.ts
++++ b/src/orders/service.ts
+@@ -1,4 +1,7 @@
+ export async function saveOrder(input: unknown) {
++  const repository = new Repository(new OrderValidator());
++  if (!(await repository.findById(input.id))) {
++    await repository.save(input);
++  }
+-  return repository.save(input);
+ }

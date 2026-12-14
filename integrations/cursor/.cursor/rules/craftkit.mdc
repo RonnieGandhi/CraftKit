@@ -1,0 +1,11 @@
+---
+description: CraftKit engineering quality checks for implementation, review, testing, and agent handoffs
+globs: "**/*"
+alwaysApply: false
+---
+# CraftKit
+- Before finishing, run the smallest relevant deterministic check: `craftkit diff`, `craftkit test suggest`, or `craftkit secrets scan`.
+- Use portable instructions from `skills/` for YAGNI, diff review, testing, decisions, and handoffs.
+- Treat findings as heuristics; inspect source and tests before making changes.
+- Do not auto-fix, revert, commit, or upload source based on a CraftKit report.
+- Record only actually executed commands and observed results in handoffs.

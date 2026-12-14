@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://craftkit.dev/protocols/tool-result/1.0",
+  "title": "CraftKit Tool Result 1.0",
+  "type": "object",
+  "required": ["version", "tool", "status"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "tool": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["success", "findings", "error"] },
+    "data": {}, "findings": { "type": "array", "items": { "type": "object" } },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "error" } } }, "then": { "required": ["errors"] } }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@craftkit/scope-guard",
+  "version": "0.1.0",
+  "description": "Baseline-based file scope, modification, and deletion checks for CraftKit",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test": "vitest run test"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

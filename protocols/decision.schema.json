@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://craftkit.dev/protocols/decision.schema.json",
+  "title": "CraftKit Decision",
+  "description": "An explicitly supplied decision. Approval requires a human identity.",
+  "type": "object",
+  "required": ["version", "id", "title", "decision", "status", "createdAt"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "decision": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["proposed", "approved"] },
+    "context": { "type": "string" },
+    "author": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "alternatives": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "consequences": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "approvedBy": { "type": "string", "minLength": 1 },
+    "approvedAt": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [{
+    "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] },
+    "then": { "required": ["approvedBy", "approvedAt"] }
+  }]
+}

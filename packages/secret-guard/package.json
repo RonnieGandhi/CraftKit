@@ -1,0 +1,30 @@
+{
+  "name": "@craftkit/secret-guard",
+  "version": "0.1.0",
+  "description": "Local, redacting secret detection for source text and Git repositories",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

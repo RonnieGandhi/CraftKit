@@ -1,0 +1,30 @@
+{
+  "name": "@craftkit/webhook-inspector",
+  "version": "0.1.0",
+  "description": "Loopback webhook capture with bounded redacted storage and explicit replay",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "commander": "^14.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

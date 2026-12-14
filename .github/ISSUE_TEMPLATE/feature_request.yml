@@ -1,0 +1,12 @@
+name: Feature request
+description: Propose a small, composable engineering improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem and use case, description: Which engineering workflow is currently difficult? }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposed behavior, description: Include CLI/API examples, safety impact, and alternatives }
+    validations: { required: true }

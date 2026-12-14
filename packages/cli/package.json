@@ -1,0 +1,71 @@
+{
+  "name": "craftkit",
+  "version": "0.1.0",
+  "description": "Engineering tools for AI agents",
+  "type": "module",
+  "license": "MIT",
+  "author": "CraftKit contributors",
+  "keywords": [
+    "ai-agents",
+    "developer-tools",
+    "code-review",
+    "handoff",
+    "security"
+  ],
+  "bin": {
+    "craftkit": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./types/index.d.ts",
+  "files": [
+    "dist",
+    "types",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b && tsc -p tsconfig.declarations.json && tsdown && node scripts/copy-assets.mjs && node ../../scripts/remove-declaration-maps.mjs types dist",
+    "prepack": "node scripts/check-dist.mjs"
+  },
+  "devDependencies": {
+    "@craftkit/core": "workspace:0.1.0",
+    "@craftkit/handoff": "workspace:0.1.0",
+    "@craftkit/diff-doctor": "workspace:0.1.0",
+    "@craftkit/yagni-police": "workspace:0.1.0",
+    "@craftkit/complexity-check": "workspace:0.1.0",
+    "@craftkit/blast-radius": "workspace:0.1.0",
+    "@craftkit/test-me-maybe": "workspace:0.1.0",
+    "@craftkit/racecheck": "workspace:0.1.0",
+    "@craftkit/failure-finder": "workspace:0.1.0",
+    "@craftkit/replay": "workspace:0.1.0",
+    "@craftkit/breadcrumbs": "workspace:0.1.0",
+    "@craftkit/context-pack": "workspace:0.1.0",
+    "@craftkit/seatbelt": "workspace:0.1.0",
+    "@craftkit/secret-guard": "workspace:0.1.0",
+    "@craftkit/scope-guard": "workspace:0.1.0",
+    "@craftkit/token-diet": "workspace:0.1.0",
+    "@craftkit/loop-detector": "workspace:0.1.0",
+    "@craftkit/context-pruner": "workspace:0.1.0",
+    "@craftkit/env-doctor": "workspace:0.1.0",
+    "@craftkit/webhook-inspector": "workspace:0.1.0",
+    "@craftkit/command-doctor": "workspace:0.1.0"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

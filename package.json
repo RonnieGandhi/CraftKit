@@ -1,0 +1,39 @@
+{
+  "name": "craftkit-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engineering tools for AI agents",
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json --force && pnpm -r --if-present build",
+    "typecheck": "tsc -b tsconfig.json",
+    "test": "vitest run",
+    "test:integration": "pnpm build && vitest run tests",
+    "lint": "eslint .",
+    "validate": "pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm test:protocols && pnpm pack:check && pnpm docs:check",
+    "pack:check": "node scripts/check-packages.mjs && node scripts/check-dist.mjs",
+    "test:protocols": "node scripts/validate-protocols.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
+    "test:security": "node packages/cli/dist/index.js secrets scan --working-tree",
+    "test:install": "pnpm pack:release && node scripts/check-artifacts.mjs && node scripts/test-install.mjs",
+    "release:check": "node scripts/check-version.mjs && pnpm validate && pnpm test:integration && pnpm test:install && pnpm test:security && pnpm audit --prod",
+    "release:version": "node scripts/version.mjs --",
+    "pack:release": "node scripts/pack-release.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^24.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "tsdown": "^0.18.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}

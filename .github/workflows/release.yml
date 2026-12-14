@@ -1,0 +1,50 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version to publish (must match package manifests)
+        required: true
+        type: string
+      confirm:
+        description: Type PUBLISH to authorize npm publication
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release:
+    if: github.event.inputs.confirm == 'PUBLISH'
+    runs-on: ubuntu-latest
+    environment: npm-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-version.mjs "${{ github.event.inputs.version }}"
+      - run: pnpm release:check
+      - name: Refuse any already-published package version
+        run: node scripts/check-registry-versions.mjs "${{ github.event.inputs.version }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish authorized packages
+        run: |
+          pnpm --filter craftkit publish --no-git-checks --access public
+          pnpm --filter @craftkit/diff-doctor publish --no-git-checks --access public
+          pnpm --filter @craftkit/handoff publish --no-git-checks --access public
+          pnpm --filter @craftkit/yagni-police publish --no-git-checks --access public
+          pnpm --filter @craftkit/seatbelt publish --no-git-checks --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Upload local release artifacts for verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: craftkit-${{ github.event.inputs.version }}
+          path: artifacts/*.tgz
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "tool": "secret-guard",
+  "status": "findings",
+  "data": { "filesScanned": 4 },
+  "findings": [{ "id": "api-key", "title": "Possible API key", "severity": "high", "message": "A redacted credential was detected." }]
+}

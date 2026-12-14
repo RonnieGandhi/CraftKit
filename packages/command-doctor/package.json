@@ -1,0 +1,34 @@
+{
+  "name": "@craftkit/command-doctor",
+  "version": "0.1.0",
+  "description": "Deterministic, local explanations for failed development commands",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.json --noEmit --incremental false --composite false --pretty false",
+    "test": "vitest run --root ../.. packages/command-doctor/test"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/blast-radius" },
+    { "path": "packages/breadcrumbs" },
+    { "path": "packages/cli" },
+    { "path": "packages/command-doctor" },
+    { "path": "packages/complexity-check" },
+    { "path": "packages/context-pack" },
+    { "path": "packages/context-pruner" },
+    { "path": "packages/core" },
+    { "path": "packages/diff-doctor" },
+    { "path": "packages/env-doctor" },
+    { "path": "packages/failure-finder" },
+    { "path": "packages/handoff" },
+    { "path": "packages/loop-detector" },
+    { "path": "packages/racecheck" },
+    { "path": "packages/replay" },
+    { "path": "packages/scope-guard" },
+    { "path": "packages/seatbelt" },
+    { "path": "packages/secret-guard" },
+    { "path": "packages/test-me-maybe" },
+    { "path": "packages/token-diet" },
+    { "path": "packages/webhook-inspector" },
+    { "path": "packages/yagni-police" }
+  ]
+}

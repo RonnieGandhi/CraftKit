@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">CraftKit</title>
+  <rect width="96" height="96" rx="24" fill="#17221b"/>
+  <path d="M27 31h42v10H37v14h32v10H27z" fill="#b9f27c"/>
+  <path d="M54 22v52M45 22l9 8 9-8" stroke="#f5f1e8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
